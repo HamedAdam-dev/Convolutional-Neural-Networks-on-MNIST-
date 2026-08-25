@@ -1,80 +1,99 @@
-# Convolutional-Neural-Networks-on-MNIST-
-MNIST Image Classification Comparison
-This project explores and compares three different approaches to classifying the MNIST handwritten digit dataset. The script reads the raw IDX data files, trains three distinct models (a statistical template matcher, a 1D CNN, and a 2D CNN) using PyTorch, and evaluates their performance using scikit-learn metrics and visual confusion matrices.
+# Convolutional Neural Networks on MNIST
 
-Features
-Parses raw MNIST IDX file formats directly into a custom PyTorch Dataset.
+A compact project that compares three approaches for classifying the MNIST handwritten digits dataset. The code reads the raw IDX MNIST files, trains three models, and reports/visualizes their validation performance.
 
-Implements a baseline manual template-matching algorithm using Euclidean distance.
+## Features
 
-Implements and trains a 1-Dimensional Convolutional Neural Network (CNN).
+- Parses raw MNIST IDX files into a custom PyTorch Dataset.
+- Implements a statistical baseline using manual template matching (Euclidean distance).
+- Implements and trains a 1D Convolutional Neural Network (Conv1D) on flattened images.
+- Implements and trains a 2D Convolutional Neural Network (Conv2D) on 28×28 images.
+- Produces validation accuracies, classification reports, and confusion matrix visualizations for each method.
 
-Implements and trains a 2-Dimensional Convolutional Neural Network (CNN).
+## Requirements
 
-Generates validation accuracies, detailed classification reports, and visual confusion matrices for all three methods.
+- Python 3.8+
+- torch
+- torchvision
+- numpy
+- scikit-learn
+- matplotlib
+- tqdm
 
-Prerequisites
-Ensure you have Python installed along with the following required libraries:
+Install dependencies with pip:
 
-torch
-
-torchvision
-
-numpy
-
-scikit-learn
-
-matplotlib
-
-tqdm
-
-You can install the necessary dependencies using pip:
 pip install torch torchvision numpy scikit-learn matplotlib tqdm
 
-Dataset Setup
-This script requires the original MNIST dataset in its raw IDX format. You will need the following four files:
+## Dataset setup
 
-train-images.idx3-ubyte
+This project expects the original MNIST dataset in raw IDX format. Place the following files in a directory and update the `data_dir` variable in the script to point to that directory:
 
-train-labels.idx1-ubyte
+- train-images.idx3-ubyte
+- train-labels.idx1-ubyte
+- t10k-images.idx3-ubyte
+- t10k-labels.idx1-ubyte
 
-t10k-images.idx3-ubyte
+The script currently uses the default path:
 
-t10k-labels.idx1-ubyte
-
-Important: Before running the script, update the data_dir variable in the code to point to the directory where your MNIST files are stored. The default path is currently set to:
+```python
 data_dir = '/home/lar/hadam/lar/CNN/data'
+```
 
-Models Implemented
+Change this to your local path before running.
+
+## Models implemented
+
 1. Manual Template Matching
-This statistical baseline calculates the average pixel values for each digit (0-9) across the entire training set to create a "template" for each class. During testing, it compares the test images to these templates and classifies them based on the minimum Euclidean distance.
+   - Creates an average template image for each digit (0–9) from the training set.
+   - Classifies test images by finding the template with smallest Euclidean distance.
 
-2. 1D Convolutional Neural Network
-This PyTorch model flattens the 28x28 images into a 1-dimensional array of 784 pixels. It then applies 1D convolutions (nn.Conv1d) and max pooling to extract sequential features before passing the data through fully connected linear layers.
+2. 1D Convolutional Neural Network (Conv1D)
+   - Flattens 28×28 images to length-784 and treats them as a sequence for Conv1D layers.
+   - Uses Conv1d + pooling + fully connected layers.
 
-3. 2D Convolutional Neural Network
-This is a standard spatial PyTorch model for image processing. It maintains the 28x28 structure of the images and applies 2D convolutions (nn.Conv2d) and spatial max pooling to extract structural features, followed by fully connected linear layers.
+3. 2D Convolutional Neural Network (Conv2D)
+   - Keeps spatial 28×28 structure and applies Conv2d + pooling layers.
+   - Typical image classification architecture for small images.
 
-Outputs
-When the script completes its training and evaluation loops, it will generate the following outputs:
+## Running the code
 
-Terminal Output: The script prints the overall validation accuracy and a comprehensive scikit-learn classification report (precision, recall, f1-score) for each of the three models.
+1. Update `data_dir` to your MNIST folder.
+2. Verify required packages are installed.
+3. Run the main script (for example):
 
-Saved Visualizations: The script saves three confusion matrix images in the working directory to help visualize the classification performance and common misclassifications:
+python main.py
 
-manual_confusion_matrix.png
+The script will train/evaluate each model and print validation accuracy and a scikit-learn classification report.
 
-1D_cnn_confusion_matrix.png
+## Outputs
 
-2D_cnn_confusion_matrix.png
+The script saves the following confusion matrix images to the working directory:
 
-Hyperparameters
-You can modify the network's learning behavior by adjusting the hyperparameters at the top of the script:
+- manual_confusion_matrix.png
+- 1D_cnn_confusion_matrix.png
+- 2D_cnn_confusion_matrix.png
 
-batch_size: 64
+It also prints overall validation accuracy and a detailed classification report (precision, recall, f1-score) for each model.
 
-learning_rate: 0.001
+## Hyperparameters
 
-num_epochs: 10
+Adjust these variables at the top of the script as needed:
 
-device: CPU (can be updated to 'cuda' or 'mps' for hardware acceleration)
+- batch_size (default: 64)
+- learning_rate (default: 0.001)
+- num_epochs (default: 10)
+- device (default: 'cpu', change to 'cuda' or 'mps' if available)
+
+## Notes & Suggestions
+
+- Using `cuda` when available will significantly speed up the CNN training.
+- The manual template matcher is a simple baseline — expect CNNs to outperform it.
+- Consider adding a requirements.txt or environment.yml for reproducible environments.
+
+## License
+
+This repository is provided as-is. Add a LICENSE file if you wish to specify reuse terms.
+
+## Contact
+
+Questions or suggestions? Open an issue or contact the repository owner.
