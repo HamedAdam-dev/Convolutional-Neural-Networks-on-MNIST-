@@ -87,7 +87,7 @@ Adjust these variables at the top of the script as needed:
 ## Notes & Suggestions
 
 - Using `cuda` when available will significantly speed up the CNN training.
-- The manual template matcher is a simple baseline — expect CNNs to outperform it.
+- The manual template matcher is a simple baseline, expect CNNs to outperform it.
 - Consider adding a requirements.txt or environment.yml for reproducible environments.
 
 ## License
